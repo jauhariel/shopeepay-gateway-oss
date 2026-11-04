@@ -20,7 +20,7 @@ const userAgents = [
   "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
 ];
 
-const randomUA = () => userAgents[Math.floor(Math.random() * userAgents.length)];
+export const randomUA = () => userAgents[Math.floor(Math.random() * userAgents.length)];
 
 const statusMap: Record<number, string> = {
   1: "pending",
@@ -51,7 +51,20 @@ export interface TransactionListResponse {
 export interface TransactionDetailResponse {
   code: number;
   msg?: string;
-  data?: { issuer?: string };
+  data?: {
+    issuer?: string;
+    /** payment_link_sn terisi bila transaksi berasal dari Payment Link. */
+    payment_link_sn?: string;
+    transaction_sn?: string;
+    external_reference_id?: string;
+    status?: number;
+    amount?: number;
+    create_time?: number;
+    update_time?: number;
+    extinfo?: {
+      payment_channel_setting?: { payment_method_name?: string };
+    };
+  };
 }
 
 export interface ShopeeNotification {
