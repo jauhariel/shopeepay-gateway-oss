@@ -1,0 +1,16 @@
+node_modules
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+dist
+*.log
+.DS_Store
+tests
+bunfig.toml
+tsconfig.json
+README.md
+LICENSE
+Dockerfile
+.dockerignore
